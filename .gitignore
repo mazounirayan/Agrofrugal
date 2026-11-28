@@ -3,18 +3,28 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv-model/
+.venv-transformers/
+.venv-monitoring/
+.venv-runtime/
 venv/
-.env
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Modèles (Trop volumineux pour Git)
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Modèles et artefacts générés
 **/models/
 *.bin
 *.pt
 *.safetensors
 *.onnx
-
-# Données générées
 **/out/
+reports/
 emissions.csv
 .codecarbon.lock
 

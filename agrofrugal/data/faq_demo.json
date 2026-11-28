@@ -1,0 +1,65 @@
+[
+  {
+    "id": "demo_000",
+    "question": "Que faire contre la pourriture des tomates ?",
+    "answer": "Exemple de démonstration : retirer les fruits atteints et demander conseil.",
+    "intent": "maladie",
+    "entities": {"culture": "tomate", "symptome": "pourriture"}
+  },
+  {
+    "id": "demo_001",
+    "question": "Comment traiter le mildiou de la pomme de terre ?",
+    "answer": "Exemple de démonstration : isoler les plants atteints et consulter un conseiller.",
+    "intent": "maladie",
+    "entities": {"culture": "pomme_de_terre", "symptome": "mildiou"}
+  },
+  {
+    "id": "demo_002",
+    "question": "Que faire en cas de chlorose sur vigne ?",
+    "answer": "Exemple de démonstration : faire analyser le sol avant tout traitement.",
+    "intent": "maladie",
+    "entities": {"culture": "vigne", "symptome": "chlorose"}
+  },
+  {
+    "id": "demo_003",
+    "question": "Quand arroser les tomates ?",
+    "answer": "Exemple de démonstration : observer l'humidité du sol avant d'arroser.",
+    "intent": "irrigation",
+    "entities": {"culture": "tomate", "symptome": "non_specifie"}
+  },
+  {
+    "id": "demo_004",
+    "question": "Comment irriguer une vigne en été ?",
+    "answer": "Exemple de démonstration : adapter l'apport d'eau à la météo et au sol.",
+    "intent": "irrigation",
+    "entities": {"culture": "vigne", "symptome": "non_specifie"}
+  },
+  {
+    "id": "demo_005",
+    "question": "Quel arrosage pour les pommes de terre ?",
+    "answer": "Exemple de démonstration : éviter l'excès d'eau et vérifier le drainage.",
+    "intent": "irrigation",
+    "entities": {"culture": "pomme_de_terre", "symptome": "non_specifie"}
+  },
+  {
+    "id": "demo_006",
+    "question": "Quand récolter les tomates ?",
+    "answer": "Exemple de démonstration : récolter selon la couleur et la fermeté du fruit.",
+    "intent": "recolte",
+    "entities": {"culture": "tomate", "symptome": "non_specifie"}
+  },
+  {
+    "id": "demo_007",
+    "question": "Quand récolter le maïs ?",
+    "answer": "Exemple de démonstration : vérifier la maturité du grain et l'humidité.",
+    "intent": "recolte",
+    "entities": {"culture": "mais", "symptome": "non_specifie"}
+  },
+  {
+    "id": "demo_008",
+    "question": "Quand cueillir les pommes ?",
+    "answer": "Exemple de démonstration : observer la couleur et détacher le fruit sans le blesser.",
+    "intent": "recolte",
+    "entities": {"culture": "pommier", "symptome": "non_specifie"}
+  }
+]

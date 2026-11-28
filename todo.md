@@ -1,5 +1,7 @@
 # Roadmap AgroFrugal : Diagnostic Agricole Frugal
 
+> Roadmap historique du projet. Elle n’est pas synchronisée avec l’état actuel du dépôt.
+
 Ce document détaille les étapes à suivre pour finaliser le projet **AgroFrugal** en respectant les principes d'éco-conception et d'IA frugale.
 
 ---

@@ -1,5 +1,7 @@
 # Rapport de Soutenance : Projet AgroFrugal
 
+> Document historique. Les chiffres ci-dessous ne sont pas reproductibles avec les fichiers actuellement versionnés. Le protocole de mesure et les résultats validés sont à compléter dans `docs/evaluation.md`.
+
 ## 1. Vision et Objectifs
 Le projet **AgroFrugal** vise à fournir un outil de diagnostic agricole par SMS pour des zones rurales où la connectivité (4G instable) et les ressources énergétiques sont limitées. 
 L'enjeu technique était de déployer un modèle de Traitement du Langage Naturel (NLP) performant sur une infrastructure "Edge" tout en minimisant son empreinte environnementale.

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agrofrugal/requirements.txt
+      - name: Installer les dépendances
+        run: python -m pip install -r agrofrugal/requirements.txt
+      - name: Vérifier la syntaxe Python
+        run: python -m compileall -q agrofrugal shared
+      - name: Lancer les tests
+        run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valider Docker Compose
+        run: docker compose config --quiet
+
+      - name: Construire l'image de démonstration
+        run: docker build -f agrofrugal/Dockerfile -t agrofrugal:ci .
+
+      - name: Valider la configuration Prometheus
+        run: >-
+          docker run --rm
+          -v "$PWD/shared/prometheus_config.yml:/etc/prometheus/prometheus.yml:ro"
+          prom/prometheus:v3.5.0
+          promtool check config /etc/prometheus/prometheus.yml

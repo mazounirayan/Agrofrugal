@@ -1,39 +1,38 @@
-# Cible: image < 150 MB (edge 4G, grange, <5W).
-# Build: docker build -f agrofrugal/Dockerfile -t agrofrugal:edge .
+# Build depuis la racine :
+# docker build -f agrofrugal/Dockerfile -t agrofrugal:demo .
 
-FROM python:3.11-slim AS builder
+FROM python:3.12-slim AS builder
 
 WORKDIR /build
-ENV PIP_NO_CACHE_DIR=1
+COPY agrofrugal/requirements-runtime.txt ./requirements.txt
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
-COPY agrofrugal/requirements.txt .
-RUN pip install --prefix=/install --no-deps -r requirements.txt \
-    && find /install -name "*.pyc" -delete \
-    && find /install -name "__pycache__" -type d -exec rm -rf {} + \
-    && find /install -name "tests" -type d -exec rm -rf {} +
+FROM python:3.12-slim AS runtime
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DEMO_MODE=true \
+    REDIS_URL=redis://redis:6379/0 \
+    FAQ_PATH=/app/data/faq_demo.json \
+    MODEL_PATH=/app/models/distilbert-int8
 
-FROM python:3.11-slim AS runtime
-
-RUN groupadd -r app && useradd -r -g app app
 WORKDIR /app
 
-COPY --from=builder /install /usr/local
-COPY --chown=app:app agrofrugal/app.py ./
-COPY --chown=app:app agrofrugal/data/ ./data/
-COPY --chown=app:app agrofrugal/models/ ./models/
-COPY --chown=app:app shared/codecarbon_middleware.py ./shared/codecarbon_middleware.py
+COPY --from=builder /wheels /wheels
+COPY agrofrugal/requirements-runtime.txt ./requirements.txt
+RUN pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt \
+    && rm -rf /wheels
 
-ENV PYTHONUNBUFFERED=1 \
-    REDIS_URL=redis://redis:6379/0 \
-    FAQ_PATH=/app/data/faq_agriculture_300.json \
-    MODEL_PATH=/app/models/distilbert-int8 \
-    PYTHONPATH=/app
+RUN groupadd --system app && useradd --system --gid app app
+
+COPY --chown=app:app agrofrugal/app.py ./app.py
+COPY --chown=app:app agrofrugal/data/faq_demo.json ./data/faq_demo.json
+COPY --chown=app:app shared/codecarbon_middleware.py ./shared/codecarbon_middleware.py
 
 USER app
 EXPOSE 8000
 
-HEALTHCHECK --interval=60s --timeout=3s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" || exit 1
 
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
