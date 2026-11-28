@@ -37,7 +37,7 @@ jobs:
 
       - name: Valider la configuration Prometheus
         run: >-
-          docker run --rm
+          docker run --rm --entrypoint promtool
           -v "$PWD/shared/prometheus_config.yml:/etc/prometheus/prometheus.yml:ro"
           prom/prometheus:v3.5.0
-          promtool check config /etc/prometheus/prometheus.yml
+          check config /etc/prometheus/prometheus.yml
